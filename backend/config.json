@@ -1,0 +1,7 @@
+{
+  "credentials": {
+    "username": "admin",
+    "password": "clinic123"
+  },
+  "jwtSecret": "clinic-jwt-secret-key-2024"
+}

@@ -1,0 +1,71 @@
+<div class="container">
+  <header class="header">
+    <h1>Clinic Appointment System</h1>
+    <div class="user-info">
+      <span>Welcome, {{ currentUser?.username }}</span>
+      <div class="nav-buttons">
+        <button (click)="addNewAppointment()" class="btn btn-primary">Add New</button>
+        <button (click)="logout()" class="btn btn-logout">Logout</button>
+      </div>
+    </div>
+  </header>
+  
+  <!-- Filter Section -->
+  <div class="filter-section">
+    <h2>Filter Appointments</h2>
+    <div class="filter-controls">
+      <label class="filter-label">
+        <input 
+          type="radio" 
+          name="filter" 
+          value="future" 
+          [(ngModel)]="filterOption" 
+          (change)="onFilterChange()">
+        Future Appointments (Nearest First)
+      </label>
+      <label class="filter-label">
+        <input 
+          type="radio" 
+          name="filter" 
+          value="past" 
+          [(ngModel)]="filterOption" 
+          (change)="onFilterChange()">
+        Past Appointments (Nearest First)
+      </label>
+    </div>
+  </div>
+  
+  <!-- Appointments List -->
+  <div class="appointments-section">
+    <h2>
+      <span *ngIf="filterOption === 'future'">Future Appointments</span>
+      <span *ngIf="filterOption === 'past'">Past Appointments</span>
+    </h2>
+    
+    <div *ngIf="filteredAppointments.length === 0" class="no-appointments">
+      No {{ filterOption === 'future' ? 'future' : 'past' }} appointments scheduled.
+    </div>
+    
+    <div *ngFor="let appointment of filteredAppointments" class="appointment-card">
+      <div class="appointment-info">
+        <h3>{{ appointment.patientName }}</h3>
+        <p><strong>Doctor:</strong> {{ appointment.doctorName }}</p>
+        <p><strong>Date:</strong> {{ appointment.date }}</p>
+        <p><strong>Time:</strong> {{ appointment.time }}</p>
+      </div>
+      <div class="appointment-actions">
+        <button 
+          *ngIf="canEditAppointment(appointment)"
+          (click)="editAppointment(appointment)" 
+          class="btn btn-edit">
+          Edit
+        </button>
+        <button 
+          (click)="deleteAppointment(appointment.id)" 
+          class="btn btn-danger">
+          Delete
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

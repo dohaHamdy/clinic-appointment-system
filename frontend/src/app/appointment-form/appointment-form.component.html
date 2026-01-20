@@ -1,0 +1,66 @@
+<div class="container">
+  <header class="header">
+    <h1>{{ isEditing ? 'Edit Appointment' : 'Add New Appointment' }}</h1>
+    <div class="user-info">
+      <span>Welcome, {{ currentUser?.username }}</span>
+      <button (click)="logout()" class="btn btn-logout">Logout</button>
+    </div>
+  </header>
+  
+  <div class="form-section">
+    <form (ngSubmit)="saveAppointment()">
+      <div class="form-group">
+        <label for="patientName">Patient Name:</label>
+        <input 
+          type="text" 
+          id="patientName" 
+          [(ngModel)]="appointment.patientName" 
+          name="patientName" 
+          required>
+      </div>
+      
+      <div class="form-group">
+        <label for="doctorName">Doctor Name:</label>
+        <input 
+          type="text" 
+          id="doctorName" 
+          [(ngModel)]="appointment.doctorName" 
+          name="doctorName" 
+          required>
+      </div>
+      
+      <div class="form-group">
+        <label for="date">Appointment Date:</label>
+        <input 
+          type="date" 
+          id="date" 
+          [(ngModel)]="appointment.date" 
+          name="date" 
+          required>
+        <div *ngIf="dateError" class="error-message">
+          {{ dateError }}
+        </div>
+      </div>
+      
+      <div class="form-group">
+        <label for="time">Appointment Time:</label>
+        <input 
+          type="time" 
+          id="time" 
+          [(ngModel)]="appointment.time" 
+          name="time" 
+          required>
+        <div *ngIf="timeError" class="error-message">
+          {{ timeError }}
+        </div>
+      </div>
+      
+      <div class="form-buttons">
+        <button type="submit" class="btn btn-primary">
+          {{ isEditing ? 'Update Appointment' : 'Add Appointment' }}
+        </button>
+        <button type="button" (click)="cancel()" class="btn btn-secondary">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
